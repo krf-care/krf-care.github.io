@@ -68,3 +68,4 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .paper.duo{width:277mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm;padding:5mm}.duo .paper{width:auto!important;min-width:0!important;max-width:none!important;border:0;padding:0;margin:0}.duo .plan td,.wrapP .duo .plan td{font-size:6.3pt;padding:.3mm .4mm;line-height:1.18}.duo .plan td.pc,.wrapP .duo .plan td.pc{height:4mm}.duo .plan col:nth-child(1){width:8mm!important}.duo .plan col:nth-child(2){width:16mm!important}.duo h4{font-size:11pt}.duo .pimg img{max-height:172mm}
 @media print{.paper.duo{page:land;width:auto;padding:0}.duo .paper{break-after:auto}.uni table{margin:0}}
 .share{display:grid;gap:.7rem;margin:.8rem 0}.share .row{flex-wrap:nowrap}.share .b{flex:none}.share .sub{word-break:break-all}
+.gate.card{padding:1.4rem 1.3rem}@media(max-width:760px){.gate.card{margin:5vh .8rem}}
