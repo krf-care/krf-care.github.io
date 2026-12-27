@@ -283,10 +283,10 @@ async function cloudBoot(){await token();if(OPEN){CL.st.sec=await secOf(S.raw);a
  if(await getD(PVT()).catch(e=>{if(e.code==='PERMISSION_DENIED')return null;throw e}))throw Error('이미 온라인 보관함이 있습니다. 이 기기는 등록 요청으로 연결하세요.');
  if(ATT){await commit([wr(PVT(),metaDoc(CL.st.uid),{exists:false}),...(CL.st.no?[wr(PA+'/'+CL.st.no,{on:true})]:[])]);await queue(await rq(st('recs').getAllKeys()));return cloudSync()}
  await commit([{...wr('devices/'+CL.st.uid,{name:S.user.name+' (관리자)',code:'',ok:true,adm:true,cut:false})},wr(PVT(),metaDoc(CL.st.uid),{exists:false})]);CL.st={...CL.st,ok:true,adm:true};await kvP('cl',CL.st);await queue(await rq(st('recs').getAllKeys()));await cloudSync()}
-/* 온라인 확인: 메뉴를 바꿀 때, 창으로 돌아올 때, 저장한 직후에만. 그 밖에는 10분에 한 번 */
+/* 온라인 확인: 앱을 열 때, 메뉴를 바꿀 때, 창으로 돌아올 때, 저장한 직후에만. 가만히 있을 때는 확인하지 않는다 */
 let lastS=0;const syncNow=()=>{if(linked()&&S.key&&!document.hidden&&Date.now()-lastS>20000){lastS=Date.now();cloudSync().catch(()=>{})}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
-setInterval(()=>{if(linked()&&S.key&&!document.hidden&&Date.now()-lastS>590000){lastS=Date.now();cloudSync().catch(()=>{})}},600000);
+
 addEventListener('visibilitychange',()=>{if(!document.hidden)cloudSoon(100)});addEventListener('online',()=>cloudSoon(100));
 /* ===== 간편번호: 이 기기에서만 쓰는 6자리. 기기 밖으로 못 나가는 열쇠로 한 번 더 잠근다 ===== */
 async function setPin(raw,pin){let k=await kvG('dk');if(!k){k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await kvP('dk',k)}const w=te.encode(JSON.stringify(await wrapFor(raw,pin,S.demo?1000:600000))),iv=crypto.getRandomValues(new Uint8Array(12));await kvP(pinKey(S.user.id),{u:S.user.id,w:S.user.w.s,iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,w)),n:0})}
